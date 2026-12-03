@@ -1,0 +1,15 @@
+name: Cross-Post Documentation to Dev.to
+
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'README.md' ]
+
+jobs:
+  syndicate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Notify Syndication Webhook
+        run: |
+          echo "Documentation updated. Staging cross-posting."
